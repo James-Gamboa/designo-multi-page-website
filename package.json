@@ -6,16 +6,29 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx --ignore-path .gitignore",
+    "audit:prod": "npm audit --omit=dev --audit-level high",
+    "audit:node": "is-my-node-vulnerable",
+    "audit:signatures": "npm audit signatures",
+    "audit:lockfile": "lockfile-lint --path package-lock.json --type npm --allowed-hosts npm --validate-https",
+    "audit:secrets": "gitleaks git --redact --verbose",
+    "audit:secrets:staged": "gitleaks git --pre-commit --staged --redact --verbose",
+    "audit:sast": "semgrep scan --config p/nextjs --config p/react --config p/nodejsscan --metrics=off --error",
+    "validate": "npm run audit:lockfile && npm run audit:signatures && npm run audit:node && npm run audit:prod"
   },
   "dependencies": {
-    "next": "14.1.4",
-    "nodemailer": "^6.9.15",
+    "next": "^16.5.0",
+    "nodemailer": "^10.6.3",
     "react": "^18",
     "react-dom": "^18"
   },
   "devDependencies": {
     "eslint": "^8",
-    "eslint-config-next": "14.1.4"
+    "eslint-config-next": "^14.2.35",
+    "is-my-node-vulnerable": "^1.6.1",
+    "lockfile-lint": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=24.22.3"
   }
 }
